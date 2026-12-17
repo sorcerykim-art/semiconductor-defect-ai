@@ -1,0 +1,212 @@
+[
+  {
+    "input": {
+      "scenario_id": "CASE_01_EDGE_LOC",
+      "integration_note": "가상 스마트 팹 통합 관제 시나리오 (SECOM 인라인 센서 이벤트 + WM-811K EDS 빈맵 이벤트 매핑)",
+      "stage1_inline_sensor": {
+        "wafer_id": 228,
+        "predicted_defect_prob_pct": 30.47,
+        "risk_level": "HIGH",
+        "alarm_triggered": true,
+        "actual_label": 0,
+        "top_anomalous_sensors": [
+          {
+            "feature": "Sensor_103",
+            "shap_impact": 0.2352,
+            "direction": "불량 위험 증가",
+            "measured_value": -0.0049,
+            "normal_median": -0.0102
+          },
+          {
+            "feature": "fdc_spe_q",
+            "shap_impact": -0.2,
+            "direction": "정상 방향 기여",
+            "measured_value": "engineered_feature",
+            "normal_median": null
+          },
+          {
+            "feature": "Sensor_59",
+            "shap_impact": -0.1291,
+            "direction": "정상 방향 기여",
+            "measured_value": -1.8473,
+            "normal_median": 0.8018
+          },
+          {
+            "feature": "Sensor_205",
+            "shap_impact": 0.1116,
+            "direction": "불량 위험 증가",
+            "measured_value": 13.31,
+            "normal_median": 7.66
+          },
+          {
+            "feature": "Sensor_102",
+            "shap_impact": 0.0507,
+            "direction": "불량 위험 증가",
+            "measured_value": -0.1087,
+            "normal_median": 0.0
+          }
+        ]
+      },
+      "stage2_eds_wafer_map": {
+        "wafer_map_id": 83707,
+        "lot_name": "lot43672",
+        "predicted_pattern": "Edge-Loc",
+        "confidence_pct": 100.0,
+        "fail_die_ratio_pct": 22.03,
+        "actual_pattern": "Edge-Loc"
+      }
+    },
+    "report": {
+      "severity": "HIGH",
+      "headline": "[통합 관제 알람] 센서 이상 징후 감지 및 EDS 웨이퍼 빈맵 Edge-Loc 패턴 발생",
+      "sensor_anomaly_analysis": "SECOM 불량 예측 확률은 30.47%이며, SHAP 분석 결과 Sensor_103과 Sensor_205가 불량 위험 증가 방향으로 크게 기여했습니다. 특히 Sensor_205의 측정값은 정상 중앙값인 7.66 대비 13.31로 큰 폭의 이탈을 보였으며, FDC 다변량 지표(fdc_spe_q, fdc_hotelling_t2)와 연계하여 공정 챔버 내 국소적 불안정성이 감지되었습니다.",
+      "wafer_pattern_diagnosis": "WM-811K 모델 분류 결과 100% 신뢰도로 Edge-Loc 패턴이 확인되었습니다. 이는 에지 영역이나 웨이퍼 클램핑 위치, 혹은 포커스 링 마모 및 가스 분산 불균일 등 특정 방위각 방향의 식각/증착 비대칭성으로 인한 불량 메커니즘을 시사합니다.",
+      "recommended_actions": [
+        "챔버 내 에지 영역의 포커스 링 및 베벨 상태 점검",
+        "웨이퍼 핸들링 로봇암의 얼라인먼트 및 웨이퍼 안착 상태 검사",
+        "상위 SHAP 기여도를 보인 Sensor_103 및 Sensor_205 관련 공정 변수의 최근 다변량 추세선(Drift) 분석"
+      ],
+      "confidence_and_caveats": "UCI SECOM 데이터셋의 특성상 센서들이 익명화되어 있으므로 물리적 공정 변수(온도, 압력 등)로 직접 단정할 수 없으며, SHAP 기여도와 이탈 정도에 기반한 통계적 이상으로 해석해야 합니다."
+    }
+  },
+  {
+    "input": {
+      "scenario_id": "CASE_02_EDGE_RING",
+      "integration_note": "가상 스마트 팹 통합 관제 시나리오 (SECOM 인라인 센서 이벤트 + WM-811K EDS 빈맵 이벤트 매핑)",
+      "stage1_inline_sensor": {
+        "wafer_id": 11,
+        "predicted_defect_prob_pct": 28.58,
+        "risk_level": "HIGH",
+        "alarm_triggered": true,
+        "actual_label": 1,
+        "top_anomalous_sensors": [
+          {
+            "feature": "fdc_spe_q",
+            "shap_impact": 0.5268,
+            "direction": "불량 위험 증가",
+            "measured_value": "engineered_feature",
+            "normal_median": null
+          },
+          {
+            "feature": "Sensor_103",
+            "shap_impact": 0.2511,
+            "direction": "불량 위험 증가",
+            "measured_value": -0.0059,
+            "normal_median": -0.0102
+          },
+          {
+            "feature": "Sensor_59",
+            "shap_impact": 0.2165,
+            "direction": "불량 위험 증가",
+            "measured_value": 25.0836,
+            "normal_median": 0.8018
+          },
+          {
+            "feature": "fdc_hotelling_t2",
+            "shap_impact": 0.1121,
+            "direction": "불량 위험 증가",
+            "measured_value": "engineered_feature",
+            "normal_median": null
+          },
+          {
+            "feature": "Sensor_205",
+            "shap_impact": 0.0891,
+            "direction": "불량 위험 증가",
+            "measured_value": 12.1,
+            "normal_median": 7.66
+          }
+        ]
+      },
+      "stage2_eds_wafer_map": {
+        "wafer_map_id": 61391,
+        "lot_name": "lot42696",
+        "predicted_pattern": "Edge-Ring",
+        "confidence_pct": 99.79,
+        "fail_die_ratio_pct": 30.65,
+        "actual_pattern": "Edge-Ring"
+      }
+    },
+    "report": {
+      "severity": "CRITICAL",
+      "headline": "[FDC/EDS 통합경보] 인라인 센서(Sensor_59 등) 다변량 이탈 및 EDS 웨이퍼 맵 Edge-Ring 패턴 검출",
+      "sensor_anomaly_analysis": "SECOM 불량 예측 확률 28.58%로 HIGH 등급이며 fdc_spe_q 및 fdc_hotelling_t2 지표가 상승하여 정상 영역에서의 이탈을 나타냅니다. 특히 Sensor_59는 측정값이 25.0836으로 정상 중앙값(0.8018) 대비 급격한 편차를 보이며 SHAP 기여도 상위로서 불량 위험을 주도하고 있으며 Sensor_103과 Sensor_205 또한 정상 중앙값에서 벗어나 있습니다.",
+      "wafer_pattern_diagnosis": "EDS 웨이퍼 맵 분석 결과 99.79%의 신뢰도로 Edge-Ring 패턴(불량 다이 비율 30.65%)이 확인되었습니다. 이는 반도체 공정상 웨이퍼 에지 부근의 식각 또는 증착 균일도 저하, 포커스 링 마모, 혹은 챔버 내 에지 플라즈마 불균일 분포에 기인한 전형적인 에지 불량 메커니즘을 시사합니다.",
+      "recommended_actions": [
+        "해당 공정 챔버의 에지 링(Focus Ring) 마모 상태 점검 및 교체 주기 확인",
+        "Sensor_59 및 관련 상위 이탈 센서들의 연동 설비 파라미터 로깅 데이터 정밀 분석",
+        "동일 챔버 및 선후행 랏(Lot)의 웨이퍼 에지 영역 수율 모니터링 강화"
+      ],
+      "confidence_and_caveats": "모델의 에지 링 패턴 분류 신뢰도는 99.79%로 매우 높으나 UCI SECOM 데이터셋의 센서들은 익명화된 상태이므로 물리적 인과관계 해석 시 설비 실측값 및 시간적 Drift 여부를 함께 교차 검증해야 합니다."
+    }
+  },
+  {
+    "input": {
+      "scenario_id": "CASE_03_SCRATCH",
+      "integration_note": "가상 스마트 팹 통합 관제 시나리오 (SECOM 인라인 센서 이벤트 + WM-811K EDS 빈맵 이벤트 매핑)",
+      "stage1_inline_sensor": {
+        "wafer_id": 238,
+        "predicted_defect_prob_pct": 27.5,
+        "risk_level": "HIGH",
+        "alarm_triggered": true,
+        "actual_label": 1,
+        "top_anomalous_sensors": [
+          {
+            "feature": "Sensor_103",
+            "shap_impact": 0.2614,
+            "direction": "불량 위험 증가",
+            "measured_value": -0.0035,
+            "normal_median": -0.0102
+          },
+          {
+            "feature": "Sensor_59",
+            "shap_impact": 0.2263,
+            "direction": "불량 위험 증가",
+            "measured_value": 8.9764,
+            "normal_median": 0.8018
+          },
+          {
+            "feature": "fdc_spe_q",
+            "shap_impact": -0.2218,
+            "direction": "정상 방향 기여",
+            "measured_value": "engineered_feature",
+            "normal_median": null
+          },
+          {
+            "feature": "Sensor_205",
+            "shap_impact": 0.11,
+            "direction": "불량 위험 증가",
+            "measured_value": 15.27,
+            "normal_median": 7.66
+          },
+          {
+            "feature": "Sensor_102",
+            "shap_impact": 0.0566,
+            "direction": "불량 위험 증가",
+            "measured_value": -0.0941,
+            "normal_median": 0.0
+          }
+        ]
+      },
+      "stage2_eds_wafer_map": {
+        "wafer_map_id": 31159,
+        "lot_name": "lot40466",
+        "predicted_pattern": "Random",
+        "confidence_pct": 99.84,
+        "fail_die_ratio_pct": 50.85,
+        "actual_pattern": "Random"
+      }
+    },
+    "report": {
+      "severity": "HIGH",
+      "headline": "[FDC/EDS 통합알람] Wafer #238 인라인 센서(Sensor_59, Sensor_205) 이상 이탈 및 EDS Random 결함 패턴 감지",
+      "sensor_anomaly_analysis": "UCI SECOM 불량 예측 확률 27.5퍼센트로 HIGH 등급 알람이 발생하였습니다. SHAP 기여도 분석 결과, Sensor_59의 측정값이 정상 중앙값인 0.8018 대비 8.9764로 크게 폭등하였고, Sensor_205 역시 중앙값 7.66 대비 15.27로 이탈하여 불량 위험을 가중시켰습니다. 반면 다변량 복원오차 지표인 fdc_spe_q는 정상 방향으로 기여하였으나 개별 센서들의 국소적 변동성이 두드러집니다.",
+      "wafer_pattern_diagnosis": "WM-811K 웨이퍼 빈맵 분석 결과 99.84퍼센트의 신뢰도로 Random 패턴이 분류되었으며, 50.85퍼센트의 높은 불량 다이 비율을 보이고 있습니다. Random 패턴은 반도체 공정에서 파티클 오염, 챔버 내 이물 잔류, 또는 웨이퍼 핸들링 과정에서의 불규칙한 기계적 마찰이나 파티클 발생을 시사합니다.",
+      "recommended_actions": [
+        "인라인 센서 Sensor_59 및 Sensor_205가 연동된 공정 챔버의 하드웨어 상태 및 실시간 파티클 모니터링 로그 점검",
+        "해당 로트(lot40466) 웨이퍼의 전단 공정 챔버 내부 파티클 오염 여부 및 청정도 확인",
+        "웨이퍼 핸들링 로봇암 및 이송 경로상의 기계적 마찰 마모 여부 긴급 점검"
+      ],
+      "confidence_and_caveats": "UCI SECOM 데이터셋의 특성상 익명화된 센서 번호(Sensor_59, Sensor_205 등)에 기반하므로 물리적 공정 변수(온도, 압력 등)로 직접 치환하여 해석하는 것은 제한되며, 시간적 Drift 및 센서 노화 가능성을 함께 고려해야 합니다."
+    }
+  }
+]

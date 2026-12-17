@@ -1,0 +1,2255 @@
+{
+  "stage": "stage1_secom_v5",
+  "test_roc_auc": 0.8123,
+  "test_pr_auc": 0.2739,
+  "thresholds": {
+    "medium_fpr14": 0.1138,
+    "high_fpr8": 0.1502
+  },
+  "alarms": [
+    {
+      "wafer_id": 228,
+      "predicted_defect_prob_pct": 30.47,
+      "risk_level": "HIGH",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.2352,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0049,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": -0.2,
+          "direction": "정상 방향 기여",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": -0.1291,
+          "direction": "정상 방향 기여",
+          "measured_value": -1.8473,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "Sensor_205",
+          "shap_impact": 0.1116,
+          "direction": "불량 위험 증가",
+          "measured_value": 13.31,
+          "normal_median": 7.66
+        },
+        {
+          "feature": "Sensor_102",
+          "shap_impact": 0.0507,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.1087,
+          "normal_median": 0.0
+        }
+      ]
+    },
+    {
+      "wafer_id": 11,
+      "predicted_defect_prob_pct": 28.58,
+      "risk_level": "HIGH",
+      "alarm_triggered": true,
+      "actual_label": 1,
+      "top_anomalous_sensors": [
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": 0.5268,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.2511,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0059,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": 0.2165,
+          "direction": "불량 위험 증가",
+          "measured_value": 25.0836,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "fdc_hotelling_t2",
+          "shap_impact": 0.1121,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_205",
+          "shap_impact": 0.0891,
+          "direction": "불량 위험 증가",
+          "measured_value": 12.1,
+          "normal_median": 7.66
+        }
+      ]
+    },
+    {
+      "wafer_id": 238,
+      "predicted_defect_prob_pct": 27.5,
+      "risk_level": "HIGH",
+      "alarm_triggered": true,
+      "actual_label": 1,
+      "top_anomalous_sensors": [
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.2614,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0035,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": 0.2263,
+          "direction": "불량 위험 증가",
+          "measured_value": 8.9764,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": -0.2218,
+          "direction": "정상 방향 기여",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_205",
+          "shap_impact": 0.11,
+          "direction": "불량 위험 증가",
+          "measured_value": 15.27,
+          "normal_median": 7.66
+        },
+        {
+          "feature": "Sensor_102",
+          "shap_impact": 0.0566,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0941,
+          "normal_median": 0.0
+        }
+      ]
+    },
+    {
+      "wafer_id": 187,
+      "predicted_defect_prob_pct": 27.45,
+      "risk_level": "HIGH",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.2538,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0018,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": 0.1496,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": -0.1174,
+          "direction": "정상 방향 기여",
+          "measured_value": 0.4836,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "Sensor_488",
+          "shap_impact": 0.0585,
+          "direction": "불량 위험 증가",
+          "measured_value": 0.0,
+          "normal_median": 354.2385
+        },
+        {
+          "feature": "Sensor_81",
+          "shap_impact": 0.0581,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0066,
+          "normal_median": -0.02
+        }
+      ]
+    },
+    {
+      "wafer_id": 1242,
+      "predicted_defect_prob_pct": 27.01,
+      "risk_level": "HIGH",
+      "alarm_triggered": true,
+      "actual_label": 1,
+      "top_anomalous_sensors": [
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": 0.4751,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.2762,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0057,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": -0.1247,
+          "direction": "정상 방향 기여",
+          "measured_value": -5.7091,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "fdc_hotelling_t2",
+          "shap_impact": -0.1108,
+          "direction": "정상 방향 기여",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_21",
+          "shap_impact": 0.0543,
+          "direction": "불량 위험 증가",
+          "measured_value": -5333.0,
+          "normal_median": -5526.5
+        }
+      ]
+    },
+    {
+      "wafer_id": 44,
+      "predicted_defect_prob_pct": 26.05,
+      "risk_level": "HIGH",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.2227,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0068,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": 0.1945,
+          "direction": "불량 위험 증가",
+          "measured_value": 8.3045,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "fdc_hotelling_t2",
+          "shap_impact": -0.1512,
+          "direction": "정상 방향 기여",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_21",
+          "shap_impact": 0.0625,
+          "direction": "불량 위험 증가",
+          "measured_value": -4731.0,
+          "normal_median": -5526.5
+        },
+        {
+          "feature": "Sensor_81",
+          "shap_impact": 0.0522,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0091,
+          "normal_median": -0.02
+        }
+      ]
+    },
+    {
+      "wafer_id": 215,
+      "predicted_defect_prob_pct": 23.18,
+      "risk_level": "HIGH",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.257,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0056,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": 0.2198,
+          "direction": "불량 위험 증가",
+          "measured_value": 13.7255,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "fdc_hotelling_t2",
+          "shap_impact": 0.2052,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": -0.199,
+          "direction": "정상 방향 기여",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_205",
+          "shap_impact": -0.0619,
+          "direction": "정상 방향 기여",
+          "measured_value": 5.88,
+          "normal_median": 7.66
+        }
+      ]
+    },
+    {
+      "wafer_id": 1272,
+      "predicted_defect_prob_pct": 22.31,
+      "risk_level": "HIGH",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.2419,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0065,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": 0.2193,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": -0.0861,
+          "direction": "정상 방향 기여",
+          "measured_value": 0.7955,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "Sensor_21",
+          "shap_impact": 0.072,
+          "direction": "불량 위험 증가",
+          "measured_value": -5241.5,
+          "normal_median": -5526.5
+        },
+        {
+          "feature": "Sensor_81",
+          "shap_impact": 0.0627,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0103,
+          "normal_median": -0.02
+        }
+      ]
+    },
+    {
+      "wafer_id": 174,
+      "predicted_defect_prob_pct": 21.43,
+      "risk_level": "HIGH",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": 0.5498,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.2595,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0022,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": 0.224,
+          "direction": "불량 위험 증가",
+          "measured_value": 17.1673,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "Sensor_33",
+          "shap_impact": 0.0577,
+          "direction": "불량 위험 증가",
+          "measured_value": 9.2405,
+          "normal_median": 8.7696
+        },
+        {
+          "feature": "Sensor_0",
+          "shap_impact": 0.0448,
+          "direction": "불량 위험 증가",
+          "measured_value": 2929.2,
+          "normal_median": 3012.34
+        }
+      ]
+    },
+    {
+      "wafer_id": 165,
+      "predicted_defect_prob_pct": 20.95,
+      "risk_level": "HIGH",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.2412,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0054,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": 0.2103,
+          "direction": "불량 위험 증가",
+          "measured_value": 12.8364,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": -0.2002,
+          "direction": "정상 방향 기여",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_205",
+          "shap_impact": -0.0628,
+          "direction": "정상 방향 기여",
+          "measured_value": 6.28,
+          "normal_median": 7.66
+        },
+        {
+          "feature": "Sensor_247",
+          "shap_impact": 0.0505,
+          "direction": "불량 위험 증가",
+          "measured_value": 0.2355,
+          "normal_median": 0.0263
+        }
+      ]
+    },
+    {
+      "wafer_id": 23,
+      "predicted_defect_prob_pct": 20.71,
+      "risk_level": "HIGH",
+      "alarm_triggered": true,
+      "actual_label": 1,
+      "top_anomalous_sensors": [
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": 0.5041,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": 0.2273,
+          "direction": "불량 위험 증가",
+          "measured_value": 18.3936,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "Sensor_103",
+          "shap_impact": -0.1836,
+          "direction": "정상 방향 기여",
+          "measured_value": -0.0108,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "fdc_hotelling_t2",
+          "shap_impact": -0.1142,
+          "direction": "정상 방향 기여",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_21",
+          "shap_impact": 0.0691,
+          "direction": "불량 위험 증가",
+          "measured_value": -2664.25,
+          "normal_median": -5526.5
+        }
+      ]
+    },
+    {
+      "wafer_id": 96,
+      "predicted_defect_prob_pct": 20.66,
+      "risk_level": "HIGH",
+      "alarm_triggered": true,
+      "actual_label": 1,
+      "top_anomalous_sensors": [
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": 0.3447,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.2618,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0052,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": 0.2329,
+          "direction": "불량 위험 증가",
+          "measured_value": 11.5591,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "fdc_hotelling_t2",
+          "shap_impact": -0.1324,
+          "direction": "정상 방향 기여",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_205",
+          "shap_impact": 0.1128,
+          "direction": "불량 위험 증가",
+          "measured_value": 19.65,
+          "normal_median": 7.66
+        }
+      ]
+    },
+    {
+      "wafer_id": 242,
+      "predicted_defect_prob_pct": 19.75,
+      "risk_level": "HIGH",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": -0.2381,
+          "direction": "정상 방향 기여",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.2273,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.007,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "fdc_hotelling_t2",
+          "shap_impact": 0.2018,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": 0.1937,
+          "direction": "불량 위험 증가",
+          "measured_value": 12.1609,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "Sensor_81",
+          "shap_impact": 0.0562,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0024,
+          "normal_median": -0.02
+        }
+      ]
+    },
+    {
+      "wafer_id": 689,
+      "predicted_defect_prob_pct": 18.73,
+      "risk_level": "HIGH",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": 0.5237,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.2688,
+          "direction": "불량 위험 증가",
+          "measured_value": 0.0203,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "Sensor_33",
+          "shap_impact": 0.0576,
+          "direction": "불량 위험 증가",
+          "measured_value": 9.754,
+          "normal_median": 8.7696
+        },
+        {
+          "feature": "Sensor_247",
+          "shap_impact": -0.0474,
+          "direction": "정상 방향 기여",
+          "measured_value": 0.0168,
+          "normal_median": 0.0263
+        },
+        {
+          "feature": "Sensor_205",
+          "shap_impact": 0.0405,
+          "direction": "불량 위험 증가",
+          "measured_value": 9.9,
+          "normal_median": 7.66
+        }
+      ]
+    },
+    {
+      "wafer_id": 232,
+      "predicted_defect_prob_pct": 18.25,
+      "risk_level": "HIGH",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.2472,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0055,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": -0.1277,
+          "direction": "정상 방향 기여",
+          "measured_value": -12.0473,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "Sensor_205",
+          "shap_impact": 0.1065,
+          "direction": "불량 위험 증가",
+          "measured_value": 16.65,
+          "normal_median": 7.66
+        },
+        {
+          "feature": "Sensor_33",
+          "shap_impact": -0.0995,
+          "direction": "정상 방향 기여",
+          "measured_value": 8.5177,
+          "normal_median": 8.7696
+        },
+        {
+          "feature": "Sensor_21",
+          "shap_impact": -0.0543,
+          "direction": "정상 방향 기여",
+          "measured_value": -6417.25,
+          "normal_median": -5526.5
+        }
+      ]
+    },
+    {
+      "wafer_id": 170,
+      "predicted_defect_prob_pct": 18.05,
+      "risk_level": "HIGH",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": -0.2883,
+          "direction": "정상 방향 기여",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.2574,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0022,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": 0.2454,
+          "direction": "불량 위험 증가",
+          "measured_value": 17.7927,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "fdc_hotelling_t2",
+          "shap_impact": -0.1114,
+          "direction": "정상 방향 기여",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_205",
+          "shap_impact": 0.1032,
+          "direction": "불량 위험 증가",
+          "measured_value": 12.49,
+          "normal_median": 7.66
+        }
+      ]
+    },
+    {
+      "wafer_id": 51,
+      "predicted_defect_prob_pct": 17.86,
+      "risk_level": "HIGH",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": 0.3643,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.2393,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.007,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": 0.2052,
+          "direction": "불량 위험 증가",
+          "measured_value": 21.39,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "fdc_hotelling_t2",
+          "shap_impact": -0.1398,
+          "direction": "정상 방향 기여",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_21",
+          "shap_impact": 0.0666,
+          "direction": "불량 위험 증가",
+          "measured_value": -2575.5,
+          "normal_median": -5526.5
+        }
+      ]
+    },
+    {
+      "wafer_id": 190,
+      "predicted_defect_prob_pct": 17.59,
+      "risk_level": "HIGH",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.248,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0062,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": 0.2264,
+          "direction": "불량 위험 증가",
+          "measured_value": 10.0236,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": -0.219,
+          "direction": "정상 방향 기여",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_33",
+          "shap_impact": -0.1002,
+          "direction": "정상 방향 기여",
+          "measured_value": 8.5155,
+          "normal_median": 8.7696
+        },
+        {
+          "feature": "Sensor_205",
+          "shap_impact": 0.089,
+          "direction": "불량 위험 증가",
+          "measured_value": 11.65,
+          "normal_median": 7.66
+        }
+      ]
+    },
+    {
+      "wafer_id": 79,
+      "predicted_defect_prob_pct": 16.27,
+      "risk_level": "HIGH",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.2403,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0061,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": 0.2086,
+          "direction": "불량 위험 증가",
+          "measured_value": 22.9245,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": 0.175,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "fdc_hotelling_t2",
+          "shap_impact": 0.1109,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_205",
+          "shap_impact": 0.0686,
+          "direction": "불량 위험 증가",
+          "measured_value": 10.01,
+          "normal_median": 7.66
+        }
+      ]
+    },
+    {
+      "wafer_id": 1254,
+      "predicted_defect_prob_pct": 16.16,
+      "risk_level": "HIGH",
+      "alarm_triggered": true,
+      "actual_label": 1,
+      "top_anomalous_sensors": [
+        {
+          "feature": "Sensor_103",
+          "shap_impact": -0.1682,
+          "direction": "정상 방향 기여",
+          "measured_value": -0.009,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "Sensor_81",
+          "shap_impact": 0.0718,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0109,
+          "normal_median": -0.02
+        },
+        {
+          "feature": "Sensor_488",
+          "shap_impact": 0.0642,
+          "direction": "불량 위험 증가",
+          "measured_value": 0.0,
+          "normal_median": 354.2385
+        },
+        {
+          "feature": "Sensor_102",
+          "shap_impact": 0.0524,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0637,
+          "normal_median": 0.0
+        },
+        {
+          "feature": "Sensor_205",
+          "shap_impact": -0.0513,
+          "direction": "정상 방향 기여",
+          "measured_value": 6.18,
+          "normal_median": 7.66
+        }
+      ]
+    },
+    {
+      "wafer_id": 48,
+      "predicted_defect_prob_pct": 15.99,
+      "risk_level": "HIGH",
+      "alarm_triggered": true,
+      "actual_label": 1,
+      "top_anomalous_sensors": [
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": 0.5168,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": 0.2318,
+          "direction": "불량 위험 증가",
+          "measured_value": 25.0382,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "Sensor_103",
+          "shap_impact": -0.1865,
+          "direction": "정상 방향 기여",
+          "measured_value": -0.0091,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "Sensor_205",
+          "shap_impact": 0.1101,
+          "direction": "불량 위험 증가",
+          "measured_value": 19.73,
+          "normal_median": 7.66
+        },
+        {
+          "feature": "Sensor_33",
+          "shap_impact": 0.0542,
+          "direction": "불량 위험 증가",
+          "measured_value": 23.3453,
+          "normal_median": 8.7696
+        }
+      ]
+    },
+    {
+      "wafer_id": 153,
+      "predicted_defect_prob_pct": 15.97,
+      "risk_level": "HIGH",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": 0.2976,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.2408,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0043,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": 0.2074,
+          "direction": "불량 위험 증가",
+          "measured_value": 15.8609,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "fdc_hotelling_t2",
+          "shap_impact": -0.1313,
+          "direction": "정상 방향 기여",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_21",
+          "shap_impact": 0.065,
+          "direction": "불량 위험 증가",
+          "measured_value": -5098.25,
+          "normal_median": -5526.5
+        }
+      ]
+    },
+    {
+      "wafer_id": 31,
+      "predicted_defect_prob_pct": 15.78,
+      "risk_level": "HIGH",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": 0.5179,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": 0.2082,
+          "direction": "불량 위험 증가",
+          "measured_value": 13.1482,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "Sensor_103",
+          "shap_impact": -0.1592,
+          "direction": "정상 방향 기여",
+          "measured_value": -0.0093,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "fdc_hotelling_t2",
+          "shap_impact": 0.0665,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_81",
+          "shap_impact": 0.0629,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0106,
+          "normal_median": -0.02
+        }
+      ]
+    },
+    {
+      "wafer_id": 1397,
+      "predicted_defect_prob_pct": 15.69,
+      "risk_level": "HIGH",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": 0.5403,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_103",
+          "shap_impact": -0.185,
+          "direction": "정상 방향 기여",
+          "measured_value": -0.0094,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "Sensor_205",
+          "shap_impact": 0.1119,
+          "direction": "불량 위험 증가",
+          "measured_value": 111.43,
+          "normal_median": 7.66
+        },
+        {
+          "feature": "fdc_hotelling_t2",
+          "shap_impact": -0.0905,
+          "direction": "정상 방향 기여",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": 0.062,
+          "direction": "불량 위험 증가",
+          "measured_value": 4.7382,
+          "normal_median": 0.8018
+        }
+      ]
+    },
+    {
+      "wafer_id": 769,
+      "predicted_defect_prob_pct": 14.98,
+      "risk_level": "MEDIUM",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": 0.5415,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.2376,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0028,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "fdc_hotelling_t2",
+          "shap_impact": -0.0795,
+          "direction": "정상 방향 기여",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_205",
+          "shap_impact": 0.0773,
+          "direction": "불량 위험 증가",
+          "measured_value": 10.49,
+          "normal_median": 7.66
+        },
+        {
+          "feature": "Sensor_33",
+          "shap_impact": 0.0579,
+          "direction": "불량 위험 증가",
+          "measured_value": 9.754,
+          "normal_median": 8.7696
+        }
+      ]
+    },
+    {
+      "wafer_id": 216,
+      "predicted_defect_prob_pct": 14.94,
+      "risk_level": "MEDIUM",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.2661,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0066,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": 0.2379,
+          "direction": "불량 위험 증가",
+          "measured_value": 18.8673,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": -0.2092,
+          "direction": "정상 방향 기여",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_205",
+          "shap_impact": 0.0868,
+          "direction": "불량 위험 증가",
+          "measured_value": 10.89,
+          "normal_median": 7.66
+        },
+        {
+          "feature": "fdc_hotelling_t2",
+          "shap_impact": 0.0658,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        }
+      ]
+    },
+    {
+      "wafer_id": 326,
+      "predicted_defect_prob_pct": 14.94,
+      "risk_level": "MEDIUM",
+      "alarm_triggered": true,
+      "actual_label": 1,
+      "top_anomalous_sensors": [
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.2341,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0081,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": -0.2316,
+          "direction": "정상 방향 기여",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": 0.2277,
+          "direction": "불량 위험 증가",
+          "measured_value": 14.75,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "fdc_hotelling_t2",
+          "shap_impact": 0.1981,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_205",
+          "shap_impact": 0.1077,
+          "direction": "불량 위험 증가",
+          "measured_value": 15.69,
+          "normal_median": 7.66
+        }
+      ]
+    },
+    {
+      "wafer_id": 306,
+      "predicted_defect_prob_pct": 14.25,
+      "risk_level": "MEDIUM",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.2336,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0075,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": -0.2336,
+          "direction": "정상 방향 기여",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": 0.2192,
+          "direction": "불량 위험 증가",
+          "measured_value": 23.2655,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "fdc_hotelling_t2",
+          "shap_impact": 0.1871,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_0",
+          "shap_impact": 0.0473,
+          "direction": "불량 위험 증가",
+          "measured_value": 2933.79,
+          "normal_median": 3012.34
+        }
+      ]
+    },
+    {
+      "wafer_id": 233,
+      "predicted_defect_prob_pct": 14.1,
+      "risk_level": "MEDIUM",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.2551,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0052,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": -0.1367,
+          "direction": "정상 방향 기여",
+          "measured_value": -10.2673,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "Sensor_205",
+          "shap_impact": 0.108,
+          "direction": "불량 위험 증가",
+          "measured_value": 15.59,
+          "normal_median": 7.66
+        },
+        {
+          "feature": "fdc_hotelling_t2",
+          "shap_impact": -0.1002,
+          "direction": "정상 방향 기여",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_33",
+          "shap_impact": -0.0948,
+          "direction": "정상 방향 기여",
+          "measured_value": 8.5177,
+          "normal_median": 8.7696
+        }
+      ]
+    },
+    {
+      "wafer_id": 130,
+      "predicted_defect_prob_pct": 14.05,
+      "risk_level": "MEDIUM",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": 0.5088,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.2186,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0056,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": 0.1878,
+          "direction": "불량 위험 증가",
+          "measured_value": 15.7936,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "fdc_hotelling_t2",
+          "shap_impact": -0.1321,
+          "direction": "정상 방향 기여",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_81",
+          "shap_impact": 0.0533,
+          "direction": "불량 위험 증가",
+          "measured_value": 0.0003,
+          "normal_median": -0.02
+        }
+      ]
+    },
+    {
+      "wafer_id": 1137,
+      "predicted_defect_prob_pct": 13.99,
+      "risk_level": "MEDIUM",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": 0.5252,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_103",
+          "shap_impact": -0.1897,
+          "direction": "정상 방향 기여",
+          "measured_value": -0.0103,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "Sensor_81",
+          "shap_impact": 0.0763,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0021,
+          "normal_median": -0.02
+        },
+        {
+          "feature": "Sensor_21",
+          "shap_impact": 0.0587,
+          "direction": "불량 위험 증가",
+          "measured_value": -5161.5,
+          "normal_median": -5526.5
+        },
+        {
+          "feature": "Sensor_488",
+          "shap_impact": 0.0584,
+          "direction": "불량 위험 증가",
+          "measured_value": 0.0,
+          "normal_median": 354.2385
+        }
+      ]
+    },
+    {
+      "wafer_id": 219,
+      "predicted_defect_prob_pct": 13.8,
+      "risk_level": "MEDIUM",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": 0.3979,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.2488,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0002,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": 0.1403,
+          "direction": "불량 위험 증가",
+          "measured_value": 5.9945,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "fdc_hotelling_t2",
+          "shap_impact": -0.1396,
+          "direction": "정상 방향 기여",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_205",
+          "shap_impact": -0.0602,
+          "direction": "정상 방향 기여",
+          "measured_value": 5.1,
+          "normal_median": 7.66
+        }
+      ]
+    },
+    {
+      "wafer_id": 434,
+      "predicted_defect_prob_pct": 13.66,
+      "risk_level": "MEDIUM",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": -0.2514,
+          "direction": "정상 방향 기여",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.2308,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0078,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "fdc_hotelling_t2",
+          "shap_impact": 0.2239,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_81",
+          "shap_impact": 0.0694,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0017,
+          "normal_median": -0.02
+        },
+        {
+          "feature": "Sensor_102",
+          "shap_impact": 0.0625,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0809,
+          "normal_median": 0.0
+        }
+      ]
+    },
+    {
+      "wafer_id": 9,
+      "predicted_defect_prob_pct": 13.57,
+      "risk_level": "MEDIUM",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": 0.4864,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": 0.2195,
+          "direction": "불량 위험 증가",
+          "measured_value": 28.3118,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.2153,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0073,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "fdc_hotelling_t2",
+          "shap_impact": -0.1365,
+          "direction": "정상 방향 기여",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_205",
+          "shap_impact": 0.0981,
+          "direction": "불량 위험 증가",
+          "measured_value": 24.97,
+          "normal_median": 7.66
+        }
+      ]
+    },
+    {
+      "wafer_id": 121,
+      "predicted_defect_prob_pct": 13.37,
+      "risk_level": "MEDIUM",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": 0.5199,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.2668,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0057,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": 0.1799,
+          "direction": "불량 위험 증가",
+          "measured_value": 6.9918,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "fdc_hotelling_t2",
+          "shap_impact": -0.1155,
+          "direction": "정상 방향 기여",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_33",
+          "shap_impact": 0.0525,
+          "direction": "불량 위험 증가",
+          "measured_value": 10.0686,
+          "normal_median": 8.7696
+        }
+      ]
+    },
+    {
+      "wafer_id": 325,
+      "predicted_defect_prob_pct": 13.28,
+      "risk_level": "MEDIUM",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.2371,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0062,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "fdc_hotelling_t2",
+          "shap_impact": 0.22,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": -0.1225,
+          "direction": "정상 방향 기여",
+          "measured_value": 0.1427,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "Sensor_205",
+          "shap_impact": 0.1082,
+          "direction": "불량 위험 증가",
+          "measured_value": 20.1,
+          "normal_median": 7.66
+        },
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": -0.0879,
+          "direction": "정상 방향 기여",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        }
+      ]
+    },
+    {
+      "wafer_id": 320,
+      "predicted_defect_prob_pct": 13.22,
+      "risk_level": "MEDIUM",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": -0.2417,
+          "direction": "정상 방향 기여",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": 0.2076,
+          "direction": "불량 위험 증가",
+          "measured_value": 22.6936,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.2027,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0083,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "fdc_hotelling_t2",
+          "shap_impact": 0.2016,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_205",
+          "shap_impact": 0.1025,
+          "direction": "불량 위험 증가",
+          "measured_value": 14.0,
+          "normal_median": 7.66
+        }
+      ]
+    },
+    {
+      "wafer_id": 1094,
+      "predicted_defect_prob_pct": 13.14,
+      "risk_level": "MEDIUM",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": 0.3292,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_103",
+          "shap_impact": -0.1836,
+          "direction": "정상 방향 기여",
+          "measured_value": -0.0129,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "fdc_hotelling_t2",
+          "shap_impact": 0.1755,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_205",
+          "shap_impact": -0.0569,
+          "direction": "정상 방향 기여",
+          "measured_value": 5.05,
+          "normal_median": 7.66
+        },
+        {
+          "feature": "Sensor_488",
+          "shap_impact": 0.0513,
+          "direction": "불량 위험 증가",
+          "measured_value": 51.7272,
+          "normal_median": 354.2385
+        }
+      ]
+    },
+    {
+      "wafer_id": 1033,
+      "predicted_defect_prob_pct": 12.67,
+      "risk_level": "MEDIUM",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": 0.514,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_103",
+          "shap_impact": -0.1728,
+          "direction": "정상 방향 기여",
+          "measured_value": -0.0092,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": -0.1307,
+          "direction": "정상 방향 기여",
+          "measured_value": -5.4691,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "fdc_hotelling_t2",
+          "shap_impact": -0.1235,
+          "direction": "정상 방향 기여",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_81",
+          "shap_impact": 0.0719,
+          "direction": "불량 위험 증가",
+          "measured_value": 0.0204,
+          "normal_median": -0.02
+        }
+      ]
+    },
+    {
+      "wafer_id": 116,
+      "predicted_defect_prob_pct": 12.6,
+      "risk_level": "MEDIUM",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": 0.499,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.2558,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0051,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": 0.2153,
+          "direction": "불량 위험 증가",
+          "measured_value": 24.2918,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "Sensor_205",
+          "shap_impact": -0.0624,
+          "direction": "정상 방향 기여",
+          "measured_value": 6.14,
+          "normal_median": 7.66
+        },
+        {
+          "feature": "Sensor_21",
+          "shap_impact": -0.0526,
+          "direction": "정상 방향 기여",
+          "measured_value": -5856.75,
+          "normal_median": -5526.5
+        }
+      ]
+    },
+    {
+      "wafer_id": 1282,
+      "predicted_defect_prob_pct": 12.37,
+      "risk_level": "MEDIUM",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.2243,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0084,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "Sensor_33",
+          "shap_impact": -0.0983,
+          "direction": "정상 방향 기여",
+          "measured_value": 8.2345,
+          "normal_median": 8.7696
+        },
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": 0.0793,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": -0.0752,
+          "direction": "정상 방향 기여",
+          "measured_value": 1.1991,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "Sensor_81",
+          "shap_impact": 0.0735,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0073,
+          "normal_median": -0.02
+        }
+      ]
+    },
+    {
+      "wafer_id": 58,
+      "predicted_defect_prob_pct": 12.37,
+      "risk_level": "MEDIUM",
+      "alarm_triggered": true,
+      "actual_label": 1,
+      "top_anomalous_sensors": [
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": 0.5304,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": 0.1963,
+          "direction": "불량 위험 증가",
+          "measured_value": 15.9527,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "Sensor_103",
+          "shap_impact": -0.1599,
+          "direction": "정상 방향 기여",
+          "measured_value": -0.0101,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "Sensor_81",
+          "shap_impact": 0.0692,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0003,
+          "normal_median": -0.02
+        },
+        {
+          "feature": "Sensor_21",
+          "shap_impact": 0.0619,
+          "direction": "불량 위험 증가",
+          "measured_value": -4490.5,
+          "normal_median": -5526.5
+        }
+      ]
+    },
+    {
+      "wafer_id": 515,
+      "predicted_defect_prob_pct": 12.25,
+      "risk_level": "MEDIUM",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "Sensor_59",
+          "shap_impact": 0.216,
+          "direction": "불량 위험 증가",
+          "measured_value": 9.2827,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": -0.2101,
+          "direction": "정상 방향 기여",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.2069,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0081,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "fdc_hotelling_t2",
+          "shap_impact": 0.2054,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_21",
+          "shap_impact": 0.0717,
+          "direction": "불량 위험 증가",
+          "measured_value": -5234.5,
+          "normal_median": -5526.5
+        }
+      ]
+    },
+    {
+      "wafer_id": 25,
+      "predicted_defect_prob_pct": 12.22,
+      "risk_level": "MEDIUM",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": 0.5518,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.2255,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0071,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "fdc_hotelling_t2",
+          "shap_impact": -0.1213,
+          "direction": "정상 방향 기여",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_21",
+          "shap_impact": 0.0668,
+          "direction": "불량 위험 증가",
+          "measured_value": -2706.0,
+          "normal_median": -5526.5
+        },
+        {
+          "feature": "Sensor_205",
+          "shap_impact": 0.0604,
+          "direction": "불량 위험 증가",
+          "measured_value": 10.08,
+          "normal_median": 7.66
+        }
+      ]
+    },
+    {
+      "wafer_id": 435,
+      "predicted_defect_prob_pct": 12.14,
+      "risk_level": "MEDIUM",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": -0.2339,
+          "direction": "정상 방향 기여",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": 0.2236,
+          "direction": "불량 위험 증가",
+          "measured_value": 14.7345,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "Sensor_103",
+          "shap_impact": -0.1618,
+          "direction": "정상 방향 기여",
+          "measured_value": -0.009,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "fdc_hotelling_t2",
+          "shap_impact": 0.1219,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_33",
+          "shap_impact": 0.0558,
+          "direction": "불량 위험 증가",
+          "measured_value": 9.4043,
+          "normal_median": 8.7696
+        }
+      ]
+    },
+    {
+      "wafer_id": 1456,
+      "predicted_defect_prob_pct": 12.01,
+      "risk_level": "MEDIUM",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": 0.5252,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_103",
+          "shap_impact": -0.1911,
+          "direction": "정상 방향 기여",
+          "measured_value": -0.0125,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "Sensor_205",
+          "shap_impact": 0.1011,
+          "direction": "불량 위험 증가",
+          "measured_value": 12.5,
+          "normal_median": 7.66
+        },
+        {
+          "feature": "fdc_hotelling_t2",
+          "shap_impact": 0.0832,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": -0.0716,
+          "direction": "정상 방향 기여",
+          "measured_value": 2.2618,
+          "normal_median": 0.8018
+        }
+      ]
+    },
+    {
+      "wafer_id": 26,
+      "predicted_defect_prob_pct": 11.97,
+      "risk_level": "MEDIUM",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": 0.354,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.2621,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0062,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": -0.1378,
+          "direction": "정상 방향 기여",
+          "measured_value": -6.9155,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "Sensor_205",
+          "shap_impact": -0.062,
+          "direction": "정상 방향 기여",
+          "measured_value": 3.24,
+          "normal_median": 7.66
+        },
+        {
+          "feature": "Sensor_33",
+          "shap_impact": 0.0583,
+          "direction": "불량 위험 증가",
+          "measured_value": 9.7997,
+          "normal_median": 8.7696
+        }
+      ]
+    },
+    {
+      "wafer_id": 62,
+      "predicted_defect_prob_pct": 11.97,
+      "risk_level": "MEDIUM",
+      "alarm_triggered": true,
+      "actual_label": 1,
+      "top_anomalous_sensors": [
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": 0.5175,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.2328,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0057,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": 0.2048,
+          "direction": "불량 위험 증가",
+          "measured_value": 18.3209,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "fdc_hotelling_t2",
+          "shap_impact": -0.1343,
+          "direction": "정상 방향 기여",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_205",
+          "shap_impact": -0.0568,
+          "direction": "정상 방향 기여",
+          "measured_value": 3.25,
+          "normal_median": 7.66
+        }
+      ]
+    },
+    {
+      "wafer_id": 112,
+      "predicted_defect_prob_pct": 11.82,
+      "risk_level": "MEDIUM",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.2498,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0066,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": 0.217,
+          "direction": "불량 위험 증가",
+          "measured_value": 23.9945,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "fdc_hotelling_t2",
+          "shap_impact": 0.1284,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_205",
+          "shap_impact": -0.0683,
+          "direction": "정상 방향 기여",
+          "measured_value": 5.36,
+          "normal_median": 7.66
+        },
+        {
+          "feature": "Sensor_33",
+          "shap_impact": 0.0574,
+          "direction": "불량 위험 증가",
+          "measured_value": 9.2658,
+          "normal_median": 8.7696
+        }
+      ]
+    },
+    {
+      "wafer_id": 652,
+      "predicted_defect_prob_pct": 11.64,
+      "risk_level": "MEDIUM",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.2541,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0063,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "fdc_hotelling_t2",
+          "shap_impact": 0.2018,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_59",
+          "shap_impact": -0.1296,
+          "direction": "정상 방향 기여",
+          "measured_value": -0.7482,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": 0.102,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_33",
+          "shap_impact": -0.0976,
+          "direction": "정상 방향 기여",
+          "measured_value": 8.5288,
+          "normal_median": 8.7696
+        }
+      ]
+    },
+    {
+      "wafer_id": 108,
+      "predicted_defect_prob_pct": 11.57,
+      "risk_level": "MEDIUM",
+      "alarm_triggered": true,
+      "actual_label": 0,
+      "top_anomalous_sensors": [
+        {
+          "feature": "Sensor_59",
+          "shap_impact": 0.2138,
+          "direction": "불량 위험 증가",
+          "measured_value": 27.7155,
+          "normal_median": 0.8018
+        },
+        {
+          "feature": "Sensor_103",
+          "shap_impact": 0.2116,
+          "direction": "불량 위험 증가",
+          "measured_value": -0.0075,
+          "normal_median": -0.0102
+        },
+        {
+          "feature": "fdc_hotelling_t2",
+          "shap_impact": -0.1501,
+          "direction": "정상 방향 기여",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "fdc_spe_q",
+          "shap_impact": 0.1335,
+          "direction": "불량 위험 증가",
+          "measured_value": "engineered_feature",
+          "normal_median": null
+        },
+        {
+          "feature": "Sensor_205",
+          "shap_impact": 0.0986,
+          "direction": "불량 위험 증가",
+          "measured_value": 15.56,
+          "normal_median": 7.66
+        }
+      ]
+    }
+  ]
+}

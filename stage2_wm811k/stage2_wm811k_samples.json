@@ -1,0 +1,69 @@
+{
+  "test_macro_f1": 0.7125,
+  "samples": [
+    {
+      "wafer_map_id": 124557,
+      "lot_name": "lot45501",
+      "predicted_pattern": "Center",
+      "confidence_pct": 96.88,
+      "fail_die_ratio_pct": 15.3,
+      "actual_pattern": "Center"
+    },
+    {
+      "wafer_map_id": 45427,
+      "lot_name": "lot41961",
+      "predicted_pattern": "Donut",
+      "confidence_pct": 99.94,
+      "fail_die_ratio_pct": 21.02,
+      "actual_pattern": "Donut"
+    },
+    {
+      "wafer_map_id": 83707,
+      "lot_name": "lot43672",
+      "predicted_pattern": "Edge-Loc",
+      "confidence_pct": 100.0,
+      "fail_die_ratio_pct": 22.03,
+      "actual_pattern": "Edge-Loc"
+    },
+    {
+      "wafer_map_id": 61391,
+      "lot_name": "lot42696",
+      "predicted_pattern": "Edge-Ring",
+      "confidence_pct": 99.79,
+      "fail_die_ratio_pct": 30.65,
+      "actual_pattern": "Edge-Ring"
+    },
+    {
+      "wafer_map_id": 144783,
+      "lot_name": "lot46359",
+      "predicted_pattern": "Loc",
+      "confidence_pct": 99.26,
+      "fail_die_ratio_pct": 5.27,
+      "actual_pattern": "Loc"
+    },
+    {
+      "wafer_map_id": 31980,
+      "lot_name": "lot40499",
+      "predicted_pattern": "Near-full",
+      "confidence_pct": 99.89,
+      "fail_die_ratio_pct": 100.0,
+      "actual_pattern": "Near-full"
+    },
+    {
+      "wafer_map_id": 31159,
+      "lot_name": "lot40466",
+      "predicted_pattern": "Random",
+      "confidence_pct": 99.84,
+      "fail_die_ratio_pct": 50.85,
+      "actual_pattern": "Random"
+    },
+    {
+      "wafer_map_id": 96819,
+      "lot_name": "lot44216",
+      "predicted_pattern": "Scratch",
+      "confidence_pct": 99.88,
+      "fail_die_ratio_pct": 27.19,
+      "actual_pattern": "Scratch"
+    }
+  ]
+}
