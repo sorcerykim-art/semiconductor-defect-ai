@@ -5,6 +5,8 @@ SECOM 설비 센서 590개로 "이 웨이퍼가 불량으로 끝날 확률"을 �
 | 파일 | 내용 |
 |---|---|
 | `stage1_secom_alarms.json` | 실제 실행 산출물 — 알람 페이로드 51건 |
+| `../assets/fig1_stage1_roc_pr_tradeoff.png` | ROC, PR, 오경보 예산별 운영점 |
+| `../assets/fig2_stage1_shap_drift.png` | SHAP 상위 12개, 시간순 Drift 비교 |
 | `../notebooks/semiconductor_defect_pipeline.ipynb` | 전체 코드 (V1~V5 실험 포함) |
 
 ## 데이터
@@ -53,6 +55,23 @@ SECOM 설비 센서 590개로 "이 웨이퍼가 불량으로 끝날 확률"을 �
 | 과거→미래 (2008-07-19~10-02 → 10-02~10-17) | **0.5476** | **0.0645** | FPR≤10%와 14%에서 **Recall 0/17** |
 
 고정 임계값 운영은 Drift에 취약합니다. rolling baseline / 주기 재적합이 전제되어야 합니다.
+
+## 시각화
+
+**ROC, PR, 오경보 예산별 운영점**
+
+![Stage 1 ROC, PR, operating frontier](../assets/fig1_stage1_roc_pr_tradeoff.png)
+
+* (A) ROC 곡선. V5 앙상블 0.8123, Bal_ET 0.806, Quant_SVC 0.784, Bal_LGBM 0.777, Bal_XGB 0.776, Quant_LogReg 0.721.
+* (B) PR 곡선, PR-AUC 0.2739 (랜덤 기준선 6.69%).
+* (C) FPR 예산별 Test 오경보 건수와 Recall. 위 성능 표의 운영점을 그대로 그린 그림입니다.
+
+**SHAP 상위 신호와 시간순 Drift**
+
+![Stage 1 SHAP top 12 and drift comparison](../assets/fig2_stage1_shap_drift.png)
+
+* (A) Bal_XGB 단일 모델 기준 Global SHAP 상위 12개. `fdc_spe_q` 0.2642, `Sensor_103` 0.1962, `fdc_hotelling_t2` 0.1211, `Sensor_59` 0.1174 순입니다. 위 Global SHAP 표는 5개 모델 앙상블 평균이라 값이 다릅니다.
+* (B) 랜덤 8:2 split 대비 시간순 8:2 split. Test ROC-AUC 0.812에서 0.548로, Test PR-AUC 0.274에서 0.065로 떨어집니다.
 
 ## `stage1_secom_alarms.json` 스펙
 

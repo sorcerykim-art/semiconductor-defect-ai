@@ -37,6 +37,11 @@ Kaggle WM-811K  (라벨 보유 172,950장, 9클래스)            │      → s
 
 ```
 README.md
+assets/
+  fig1_stage1_roc_pr_tradeoff.png         # Stage 1 ROC / PR / 오경보 예산별 운영점
+  fig2_stage1_shap_drift.png              # Stage 1 SHAP 상위 12개 + 시간순 Drift 비교
+  fig3_stage2_cm_f1.png                   # Stage 2 혼동행렬 + 클래스별 F1
+  fig4_stage2_wafer_gallery.png           # Stage 2 결함 패턴 8종 대표 웨이퍼 맵
 notebooks/
   semiconductor_defect_pipeline.ipynb     # Stage 1~3 전체 실행 노트북 (Colab, 실행 출력 포함)
 stage1_secom/
@@ -51,7 +56,7 @@ stage3_llm_report/
 ```
 
 * 모델 가중치(`.pt`)와 원본 데이터는 용량 문제로 포함하지 않았습니다. 노트북을 위에서부터 실행하면 동일하게 재생성됩니다.
-* 노트북 안의 SHAP summary plot 등 시각화는 **셀 실행 출력으로만** 존재하며, 별도 이미지 파일은 첨부하지 않았습니다.
+* 노트북 실행 중 생성된 주요 시각화 4종은 `assets/`에 PNG로 함께 첨부했습니다 (3.7과 4.5).
 
 ---
 
@@ -149,6 +154,23 @@ stage3_llm_report/
 * 51건 구성: HIGH 24건 / MEDIUM 27건, 실제 불량 라벨 10건 포함, 확률 범위 30.47% ~ 11.57%.
 * FDC 파생 변수는 원본 센서가 아니므로 `measured_value`가 `"engineered_feature"`, `normal_median`이 `null`로 표기됩니다(Stage 3이 "측정값"과 "파생 지표"를 혼동하지 않게 하기 위한 장치).
 
+### 3.7 시각화
+
+**그림 1. ROC, PR, 오경보 예산별 운영점**
+
+![Stage 1 ROC, PR, operating frontier](assets/fig1_stage1_roc_pr_tradeoff.png)
+
+* (A) Test 314건의 ROC 곡선. V5 앙상블 0.8123이고, 비교 모델은 Bal_ET 0.806, Quant_SVC 0.784, Bal_LGBM 0.777, Bal_XGB 0.776, Quant_LogReg 0.721입니다.
+* (B) Precision-Recall 곡선. PR-AUC 0.2739이고, 랜덤 기준선은 6.69%입니다.
+* (C) OOF FPR 예산 5~20%별 Test 오경보 건수(막대)와 Recall(선). 3.3의 운영점 표를 그대로 그린 것으로, 예산을 늘리면 Recall이 23.8%에서 61.9%까지 오르는 대신 오경보가 8건에서 56건으로 늘어납니다.
+
+**그림 2. SHAP 상위 신호와 시간순 Drift**
+
+![Stage 1 SHAP top 12 and drift comparison](assets/fig2_stage1_shap_drift.png)
+
+* (A) Bal_XGB 단일 모델의 Global SHAP 상위 12개. `fdc_spe_q` 0.2642, `Sensor_103` 0.1962, `fdc_hotelling_t2` 0.1211, `Sensor_59` 0.1174 순입니다. 3.3의 표는 5개 모델 앙상블 평균이라 값이 조금 다릅니다.
+* (B) 랜덤 8:2 split과 시간순 8:2 split 비교. Test ROC-AUC가 0.812에서 0.548로, PR-AUC가 0.274에서 0.065로 떨어집니다. 3.5의 Drift 경고를 그림으로 확인할 수 있습니다.
+
 ---
 
 ## 4. Stage 2 — Kaggle WM-811K 웨이퍼 맵 결함 패턴 분류
@@ -203,6 +225,22 @@ stage3_llm_report/
 * `test_macro_f1`: 0.7125
 * `samples`: 결함 클래스 8종(=`none` 제외)별 **정답을 맞힌 표본 중 예측 신뢰도 최고** 1장씩.
 * 각 샘플: `wafer_map_id`, `lot_name`, `predicted_pattern`, `confidence_pct`, `fail_die_ratio_pct`, `actual_pattern` — 8건 모두 `predicted == actual`. Stage 3의 EDS 입력으로 사용됩니다.
+
+### 4.5 시각화
+
+**그림 3. Official Test 혼동행렬과 클래스별 F1**
+
+![Stage 2 confusion matrix and per-class F1](assets/fig3_stage2_cm_f1.png)
+
+* (A) Official Test 118,595장의 행 기준 정규화 혼동행렬. `none`과 Near-full은 대각에 집중되지만, Center는 `none` 26.3%와 Edge-Loc 7.6%로, Loc은 Edge-Loc 9.4%, Donut 2.1%, `none` 20.6%로 흩어집니다. 4.3의 클래스별 표에서 Center와 Loc이 약하게 나오는 것과 같은 방향입니다.
+* (B) v1(회색)과 v2(파랑)의 클래스별 F1 비교. 범례에 v1 Macro-F1 0.6478, v2 Macro-F1 0.7125가 표기되어 있습니다.
+
+**그림 4. 결함 패턴 8종 대표 웨이퍼 맵**
+
+![Stage 2 representative wafer maps](assets/fig4_stage2_wafer_gallery.png)
+
+* 클래스별 대표 웨이퍼 맵 8장으로, 각 패널에 예측 신뢰도, 정답 패턴, 불량 다이 비율이 함께 표기됩니다. 범례는 0이 웨이퍼 밖, 1이 정상 다이, 2가 불량 다이입니다.
+* Center는 중심부 군집, Donut은 고리형, Edge-Ring은 테두리 전체, Scratch는 방향성 있는 가는 선, Near-full은 전면 불량으로, 클래스마다 공간 패턴이 뚜렷하게 다릅니다.
 
 ---
 
@@ -318,4 +356,4 @@ class FabAlarmReport(BaseModel):
 ## 9. 참고
 
 * 모든 수치는 이 레포의 노트북 실행 출력과 JSON 산출물에서 그대로 인용했습니다.
-* 시각화 이미지, 모델 가중치, 원본 데이터는 포함하지 않았습니다.
+* 시각화 이미지 4종은 `assets/`에 포함했고, 모델 가중치(`.pt`)와 원본 데이터는 포함하지 않았습니다.

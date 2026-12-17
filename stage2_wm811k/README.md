@@ -5,6 +5,8 @@ EDS 웨이퍼 빈맵 이미지를 9개 패턴(Center, Donut, Edge-Loc, Edge-Ring
 | 파일 | 내용 |
 |---|---|
 | `stage2_wm811k_samples.json` | 실제 실행 산출물 — 결함 패턴 8종 대표 샘플 + Official Test Macro-F1 |
+| `../assets/fig3_stage2_cm_f1.png` | Official Test 혼동행렬, 클래스별 F1 |
+| `../assets/fig4_stage2_wafer_gallery.png` | 결함 패턴 8종 대표 웨이퍼 맵 |
 | `../notebooks/semiconductor_defect_pipeline.ipynb` | 전체 코드 (v1 → v2 개선 포함) |
 
 ## 데이터 / Split
@@ -55,6 +57,22 @@ EDS 웨이퍼 빈맵 이미지를 9개 패턴(Center, Donut, Edge-Loc, Edge-Ring
 * v1(랜덤 split, 증강만): Macro-F1 0.6478 / Accuracy 94.01% → v2(lot 그룹 분할 + 완화 가중치 + TTA): **0.7125**.
 * 약한 클래스: **Scratch**(F1 0.5759, Recall 0.5065), **Center**(0.5562). 가는 방향성 결함이 64×64에서 뭉개지고, Center는 Edge-Loc/Donut과 경계가 모호합니다.
 * 개선: 해상도 96~128 상향, 스크래치를 지우는 증강 회피, 혼동 쌍 전용 손실 가중, prior 보정 후 재평가.
+
+## 시각화
+
+**Official Test 혼동행렬과 클래스별 F1**
+
+![Stage 2 confusion matrix and per-class F1](../assets/fig3_stage2_cm_f1.png)
+
+* (A) Official Test 118,595장의 행 기준 정규화 혼동행렬. `none`과 Near-full은 대각에 집중되고, Center는 `none` 26.3%와 Edge-Loc 7.6%, Loc는 Edge-Loc 9.4%와 `none` 20.6%로 분산됩니다.
+* (B) v1(회색)과 v2(파랑)의 클래스별 F1 비교. 범례에 v1 Macro-F1 0.6478, v2 Macro-F1 0.7125가 표기되어 있습니다.
+
+**결함 패턴 8종 대표 웨이퍼 맵**
+
+![Stage 2 representative wafer maps](../assets/fig4_stage2_wafer_gallery.png)
+
+* 클래스별 대표 웨이퍼 맵 8장입니다. 각 패널에 예측 신뢰도, 정답 패턴, 불량 다이 비율이 함께 적혀 있습니다.
+* 범례는 0이 웨이퍼 밖, 1이 정상 다이, 2가 불량 다이입니다. Center는 중심부 군집, Donut은 고리, Edge-Ring은 테두리 전체, Scratch는 방향성 가는 선, Near-full은 전면 불량입니다.
 
 ## `stage2_wm811k_samples.json` 스펙
 
