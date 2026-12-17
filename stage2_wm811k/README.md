@@ -18,11 +18,11 @@ EDS 웨이퍼 빈맵 이미지를 9개 패턴(Center, Donut, Edge-Loc, Edge-Ring
 | Official Test | 118,595 (`none` 110,701 = 93.3%) |
 | 내부 검증 | Train 내 Lot 기준 StratifiedGroupKFold (겹치는 lot **0개**) |
 
-랜덤 split을 쓰지 않은 이유: 같은 lot이 Train/Val에 걸치면 동일 설비·시점의 이상을 양쪽에서 보게 되어 검증이 낙관적으로 부풀기 때문입니다.
+랜덤 split을 쓰지 않은 이유: 같은 lot이 Train/Val에 걸치면 동일 설비와 시점의 이상을 양쪽에서 보게 되어 검증이 낙관적으로 부풀기 때문입니다.
 
 ## 모델
 
-* `WaferResNet` (PyTorch, Colab T4), 회전·뒤집기 기하 증강
+* `WaferResNet` (PyTorch, Colab T4), 회전 및 뒤집기 기하 증강
 * 클래스 가중치 `(1/count)^0.20`(완화) + label smoothing 0.05 — 강한 가중치가 Precision을 무너뜨리는 것을 방지
 * AdamW(lr 1.5e-3, wd 1e-4) + CosineAnnealing, 20 epoch, Lot-Val Macro-F1 최고 체크포인트
 * 추론: **4-way TTA**(0°/90°/180°/270° 확률 평균)

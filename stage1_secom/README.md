@@ -15,13 +15,13 @@ SECOM 설비 센서 590개로 "이 웨이퍼가 불량으로 끝날 확률"을 �
 
 ## 방법 요약
 
-1. **누수 차단**: 대치·센서 선별·스케일링·임계값·앙상블 가중치를 전부 Train(또는 Train OOF)에서만 결정, Test는 마지막 1회 평가.
+1. **누수 차단**: 대치, 센서 선별, 스케일링, 임계값, 앙상블 가중치를 전부 Train(또는 Train OOF)에서만 결정, Test는 마지막 1회 평가.
 2. **결측**: 센서별 중앙값 + 결측 지시자 + 웨이퍼 단위 결측 통계(`row_na_count`, `row_na_ratio`).
 3. **후보 축소**: 단변량 신호 `|AUC−0.5|` 순위로 트리 250개 / 선형 80개 / 이탈도 40개.
 4. **FDC 파생 변수** (정상 웨이퍼만으로 적합):
    `fdc_hotelling_t2`(T²), `fdc_spe_q`(SPE/Q, PCA 복원오차), `oos_2/3/5_ratio`, `mean/top10/max_abs_z`, `fdc_iso_anom`.
 5. **불균형**: SMOTE 대신 `class_weight` + balanced bagging(3:1). SMOTE 버전은 Recall 4.8%로 붕괴.
-6. **앙상블**: Bal_LGBM / Bal_XGB / Bal_ET / Quant_LogReg / Quant_SVC → OOF(RepeatedStratifiedKFold) 확률을 probit 매핑 후 `0.7·AUC+0.3·PR-AUC`로 가중치 격자 탐색, 로지스틱 캘리브레이션.
+6. **앙상블**: Bal_LGBM / Bal_XGB / Bal_ET / Quant_LogReg / Quant_SVC → OOF(RepeatedStratifiedKFold) 확률을 probit 매핑 후 `0.7×AUC+0.3×PR-AUC`로 가중치 격자 탐색, 로지스틱 캘리브레이션.
 7. **임계값**: OOF FPR 예산으로 결정.
 
 ## 성능 (Test 314건)
@@ -41,7 +41,7 @@ SECOM 설비 센서 590개로 "이 웨이퍼가 불량으로 끝날 확률"을 �
 
 ## Global SHAP 상위
 
-`fdc_spe_q` 0.2774 · `Sensor_103` 0.1838 · `fdc_hotelling_t2` 0.1260 · `Sensor_59` 0.1002 · `Sensor_21` 0.0472 · `Sensor_33` 0.0402 · `Sensor_205` 0.0392
+`fdc_spe_q` 0.2774, `Sensor_103` 0.1838, `fdc_hotelling_t2` 0.1260, `Sensor_59` 0.1002, `Sensor_21` 0.0472, `Sensor_33` 0.0402, `Sensor_205` 0.0392
 
 → 개별 익명 센서보다 **정상 매니폴드 대비 다변량 이탈**이 가장 강한 신호.
 
@@ -50,7 +50,7 @@ SECOM 설비 센서 590개로 "이 웨이퍼가 불량으로 끝날 확률"을 �
 | Split | ROC-AUC | PR-AUC | 비고 |
 |---|---|---|---|
 | Random | 0.8123 | 0.2739 | 같은 기간 내 순위 판별력 |
-| 과거→미래 (2008-07-19~10-02 → 10-02~10-17) | **0.5476** | **0.0645** | FPR≤10%·14%에서 **Recall 0/17** |
+| 과거→미래 (2008-07-19~10-02 → 10-02~10-17) | **0.5476** | **0.0645** | FPR≤10%와 14%에서 **Recall 0/17** |
 
 고정 임계값 운영은 Drift에 취약합니다. rolling baseline / 주기 재적합이 전제되어야 합니다.
 

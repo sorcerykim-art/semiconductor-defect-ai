@@ -1,4 +1,4 @@
-# Semiconductor Defect AI — 인라인 센서 이상탐지 · 웨이퍼 맵 결함 분류 · LLM 통합 알람
+# Semiconductor Defect AI — 인라인 센서 이상탐지, 웨이퍼 맵 결함 분류, LLM 통합 알람
 
 <a href="https://colab.research.google.com/github/sorcerykim-art/semiconductor-defect-ai/blob/main/notebooks/semiconductor_defect_pipeline.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
 
@@ -78,7 +78,7 @@ stage3_llm_report/
    `fdc_hotelling_t2`(T², 정상영역 이탈거리), `fdc_spe_q`(SPE/Q, PCA 복원오차), Robust Z 기반 `oos_2/3/5_ratio`,
    `mean/top10/max_abs_z`, `fdc_iso_anom`(IsolationForest)을 생성. **불량 데이터를 보지 않고** 정상 기준선만 학습합니다.
 5. **불균형 처리**: SMOTE 대신 `class_weight` + balanced bagging(정상:불량 = 3:1). SMOTE를 쓴 초기 버전은 소수 클래스 과적합으로 Recall이 4.8%까지 떨어졌습니다(아래 3.4).
-6. **앙상블**: Bal_LGBM / Bal_XGB / Bal_ET / Quant_LogReg / Quant_SVC 5개 모델의 RepeatedStratifiedKFold OOF 확률을 probit 공간으로 매핑하고, `0.7·ROC-AUC + 0.3·PR-AUC` 기준으로 가중치 격자를 탐색한 뒤 로지스틱 회귀로 캘리브레이션.
+6. **앙상블**: Bal_LGBM / Bal_XGB / Bal_ET / Quant_LogReg / Quant_SVC 5개 모델의 RepeatedStratifiedKFold OOF 확률을 probit 공간으로 매핑하고, `0.7×ROC-AUC + 0.3×PR-AUC` 기준으로 가중치 격자를 탐색한 뒤 로지스틱 회귀로 캘리브레이션.
 7. **임계값**: Train OOF에서 FPR 예산별 threshold를 산출해 Test에 그대로 적용. Test 성능을 보고 임계값을 고르지 않았습니다.
 
 ### 3.3 결과 (Test 314건, 불량 21건)
@@ -133,7 +133,7 @@ stage3_llm_report/
 
 \* Random split은 stratify로 전체 불량률(6.64%)과 거의 같은 비율이 유지됩니다. 시간순 split은 미래 구간 불량이 17건(5.41%)뿐이라 지표 분산이 더 큽니다.
 
-시간순으로 나누면 ROC-AUC가 0.55까지 떨어지고, OOF에서 정한 FPR≤10%·14% 임계값으로는 미래 구간 불량 17건을 **한 건도 잡지 못했습니다(Recall 0/17)**.
+시간순으로 나누면 ROC-AUC가 0.55까지 떨어지고, OOF에서 정한 FPR≤10%와 14% 임계값으로는 미래 구간 불량 17건을 **한 건도 잡지 못했습니다(Recall 0/17)**.
 결론: **이 모델의 0.81은 "같은 기간 안에서의 순위 판별력"이고, 시간이 지나면 확률 분포 자체가 이동해 고정 임계값이 무력해집니다.** 실제 운용에는 rolling baseline / 주기적 재적합이 전제되어야 한다는 것을 지표로 남겼습니다.
 
 ### 3.6 산출물 — `stage1_secom/stage1_secom_alarms.json`
@@ -163,12 +163,12 @@ stage3_llm_report/
 | Split | 공식 Train 54,355 / Official Test 118,595 |
 | 검증 | Train 내부 **Lot 기준 StratifiedGroupKFold** (겹치는 lot 0개) |
 
-랜덤 split 대신 **lot 단위 그룹 분할**을 쓴 이유: 같은 lot의 웨이퍼가 Train/Val에 함께 들어가면 동일 설비·동일 시점 이상을 양쪽에서 보게 되어 검증 점수가 낙관적으로 부풀기 때문입니다.
+랜덤 split 대신 **lot 단위 그룹 분할**을 쓴 이유: 같은 lot의 웨이퍼가 Train/Val에 함께 들어가면 동일 설비, 동일 시점의 이상을 양쪽에서 보게 되어 검증 점수가 낙관적으로 부풀기 때문입니다.
 클래스 가중치는 `(1/count)^0.20`으로 완화하고 label smoothing 0.05를 함께 적용해, 강한 가중치가 Precision을 붕괴시키는 것을 막았습니다.
 
 ### 4.2 모델
 
-* `WaferResNet` (PyTorch, Colab T4), 회전·뒤집기 기하 증강
+* `WaferResNet` (PyTorch, Colab T4), 회전 및 뒤집기 기하 증강
 * AdamW(lr 1.5e-3, wd 1e-4) + CosineAnnealing, 20 epoch, Lot-Val Macro-F1 최고 체크포인트 저장
 * 추론 시 **4-way TTA**(0°/90°/180°/270° 확률 평균)
 
@@ -226,7 +226,7 @@ class FabAlarmReport(BaseModel):
 
 ### 5.2 프롬프트 설계 — "모르는 것을 지어내지 않게"
 
-1. **익명 센서 환각 차단**: SECOM의 `Sensor_103` 같은 이름에 온도·압력·RF Power 같은 물리량을 **추측하거나 만들어내지 말 것**. SHAP 기여도·방향, 정상 중앙값 대비 이탈, FDC 지표(`fdc_spe_q`=PCA 복원오차, `fdc_hotelling_t2`=정상영역 이탈거리)에 근거해서만 서술.
+1. **익명 센서 환각 차단**: SECOM의 `Sensor_103` 같은 이름에 온도, 압력, RF Power 같은 물리량을 **추측하거나 만들어내지 말 것**. SHAP 기여도와 방향, 정상 중앙값 대비 이탈, FDC 지표(`fdc_spe_q`=PCA 복원오차, `fdc_hotelling_t2`=정상영역 이탈거리)에 근거해서만 서술.
 2. **도메인 연결**: 웨이퍼 패턴(Edge-Ring, Edge-Loc, Center, Donut, Scratch, Loc, Random, Near-full)은 식각/증착 균일도, 포커스 링 마모, CMP 스크래치, 로봇암 핸들링 같은 일반 공정 지식으로 점검 포인트를 연결.
 3. **톤**: 한국어, 실무 보고서체, 간결하게.
 4. 구조화 출력으로 `severity`는 enum 밖 값이 나올 수 없고, `recommended_actions`는 문자열 리스트로 고정됩니다.
@@ -235,24 +235,24 @@ class FabAlarmReport(BaseModel):
 
 | 케이스 | Stage 1 입력 | Stage 2 입력 | severity |
 |---|---|---|---|
-| `CASE_01_EDGE_LOC` | wafer 228, 30.47% (HIGH, 실제 라벨 정상) | wafer_map 83707 · **Edge-Loc** 100.00% · 불량 다이 22.03% | **HIGH** |
-| `CASE_02_EDGE_RING` | wafer 11, 28.58% (HIGH, 실제 불량) | wafer_map 61391 · **Edge-Ring** 99.79% · 30.65% | **CRITICAL** |
-| `CASE_03_SCRATCH` | wafer 238, 27.50% (HIGH, 실제 불량) | wafer_map 31159 · **Random** 99.84% · 50.85% | **HIGH** |
+| `CASE_01_EDGE_LOC` | wafer 228, 30.47% (HIGH, 실제 라벨 정상) | wafer_map 83707, **Edge-Loc** 100.00%, 불량 다이 22.03% | **HIGH** |
+| `CASE_02_EDGE_RING` | wafer 11, 28.58% (HIGH, 실제 불량) | wafer_map 61391, **Edge-Ring** 99.79%, 30.65% | **CRITICAL** |
+| `CASE_03_SCRATCH` | wafer 238, 27.50% (HIGH, 실제 불량) | wafer_map 31159, **Random** 99.84%, 50.85% | **HIGH** |
 
 **CASE_01 — HIGH**
 > [통합 관제 알람] 센서 이상 징후 감지 및 EDS 웨이퍼 빈맵 Edge-Loc 패턴 발생
 
-* 센서: 예측 확률 30.47%, `Sensor_103`·`Sensor_205`가 불량 위험 증가 방향으로 기여. `Sensor_205`는 정상 중앙값 7.66 대비 13.31로 크게 이탈, FDC 다변량 지표와 연계해 챔버 내 국소 불안정성으로 해석.
-* 패턴: 100% 신뢰도 Edge-Loc → 특정 방위각 방향의 식각/증착 비대칭, 포커스 링 마모·가스 분산 불균일 가능성.
-* 조치: 에지 영역 포커스 링·베벨 점검 / 로봇암 얼라인먼트·안착 상태 검사 / `Sensor_103`·`Sensor_205` 관련 변수 Drift 추세 분석.
+* 센서: 예측 확률 30.47%, `Sensor_103`과 `Sensor_205`가 불량 위험 증가 방향으로 기여. `Sensor_205`는 정상 중앙값 7.66 대비 13.31로 크게 이탈, FDC 다변량 지표와 연계해 챔버 내 국소 불안정성으로 해석.
+* 패턴: 100% 신뢰도 Edge-Loc → 특정 방위각 방향의 식각/증착 비대칭, 포커스 링 마모, 가스 분산 불균일 가능성.
+* 조치: 에지 영역 포커스 링 및 베벨 점검 / 로봇암 얼라인먼트와 안착 상태 검사 / `Sensor_103`과 `Sensor_205` 관련 변수 Drift 추세 분석.
 * 주의: 익명 센서이므로 물리량으로 단정하지 말고 통계적 이상으로 해석.
 
 **CASE_02 — CRITICAL**
 > [FDC/EDS 통합경보] 인라인 센서(Sensor_59 등) 다변량 이탈 및 EDS 웨이퍼 맵 Edge-Ring 패턴 검출
 
-* 센서: 28.58% (HIGH), `fdc_spe_q`·`fdc_hotelling_t2` 상승. `Sensor_59` 측정값 25.0836 vs 정상 중앙값 0.8018로 급격한 편차.
+* 센서: 28.58% (HIGH), `fdc_spe_q`와 `fdc_hotelling_t2` 상승. `Sensor_59` 측정값 25.0836 vs 정상 중앙값 0.8018로 급격한 편차.
 * 패턴: 99.79% 신뢰도 Edge-Ring, 불량 다이 30.65% → 에지 식각/증착 균일도 저하, 에지 플라즈마 불균일.
-* 조치: 에지 링 마모·교체 주기 확인 / 상위 이탈 센서 연동 설비 파라미터 로깅 분석 / 동일·전후 lot 에지 수율 모니터링 강화.
+* 조치: 에지 링 마모 및 교체 주기 확인 / 상위 이탈 센서 연동 설비 파라미터 로깅 분석 / 동일 lot 및 전후 lot 에지 수율 모니터링 강화.
 * severity가 HIGH가 아닌 CRITICAL로 올라간 이유: 센서 등급(HIGH) + 패턴 심각도(불량 다이 30.65%)를 종합 판단한 결과.
 
 **CASE_03 — HIGH**
@@ -260,7 +260,7 @@ class FabAlarmReport(BaseModel):
 
 * 센서: 27.5%, `Sensor_59` 8.9764(정상 0.8018), `Sensor_205` 15.27(정상 7.66)로 이탈, 다만 `fdc_spe_q`는 정상 방향 기여 → 개별 센서 국소 변동이 두드러짐.
 * 패턴: 99.84% 신뢰도 Random, 불량 다이 50.85% → 파티클 오염, 챔버 이물, 핸들링 마찰.
-* 조치: 해당 챔버 하드웨어·파티클 모니터링 로그 점검 / lot40466 전단 챔버 청정도 확인 / 로봇암·이송 경로 마모 긴급 점검.
+* 조치: 해당 챔버 하드웨어 및 파티클 모니터링 로그 점검 / lot40466 전단 챔버 청정도 확인 / 로봇암 및 이송 경로 마모 긴급 점검.
 
 > ※ `CASE_03_SCRATCH`는 시나리오 ID이며, 실제 매핑된 표본(`samples[6]`)은 **Random** 패턴입니다. 리포트 본문도 Random 기준으로 생성되었습니다(시나리오 ID와 표본 패턴의 불일치를 그대로 기록).
 
@@ -270,7 +270,7 @@ class FabAlarmReport(BaseModel):
 
 1. **시간 Drift — 가장 큰 리스크.**
    Random split 0.8123 → 시간순 split 0.5476, 미래 구간 Recall 0/17. 확률 분포가 이동하면 고정 임계값 운영이 무너집니다.
-   → *개선*: 정상 데이터 rolling baseline(최근 N lot 단위 재적합), PSI/KS 기반 분포 감시, 시간 가중 학습·검증, 임계값 자동 재산정, 캘리브레이터 주기 재적합.
+   → *개선*: 정상 데이터 rolling baseline(최근 N lot 단위 재적합), PSI/KS 기반 분포 감시, 시간 가중 학습과 검증, 임계값 자동 재산정, 캘리브레이터 주기 재적합.
 
 2. **극단 불균형에서의 지표 선택.**
    PR-AUC 0.2739는 base rate(6.64%)의 약 4배로, "쓸 만한 신호는 있지만 정밀도는 낮다"는 뜻입니다.
@@ -278,14 +278,14 @@ class FabAlarmReport(BaseModel):
 
 3. **익명 센서의 해석 한계.**
    SHAP은 "어느 신호가 움직였는가"까지만 말합니다. 물리 원인은 단정 불가 — 그래서 Stage 3 프롬프트가 물리량 추측을 금지하고, `confidence_and_caveats`에 한계를 명시적으로 남기게 했습니다.
-   → *개선*: 실제 Fab이라면 센서 메타데이터 매핑표(설비·챔버·파라미터)를 붙여 원인 후보를 좁히는 계층 추가.
+   → *개선*: 실제 Fab이라면 센서 메타데이터 매핑표(설비, 챔버, 파라미터)를 붙여 원인 후보를 좁히는 계층 추가.
 
 4. **검증 설계.**
    Stage 2는 lot 그룹 분할을 적용했지만 Stage 1은 아직 웨이퍼/로트 그룹 분할이 아닙니다. 같은 기간 내 랜덤 split과 시간 split 결과를 **분리해서 보고**하는 것을 원칙으로 삼았습니다.
-   → *개선*: Stage 1도 lot·시간 그룹 분할을 기본 검증으로 승격, 두 지표를 항상 함께 보고.
+   → *개선*: Stage 1도 lot 및 시간 그룹 분할을 기본 검증으로 승격, 두 지표를 항상 함께 보고.
 
 5. **WM-811K Train/Test Prior Shift.**
-   공식 Test는 `none`이 93.3%(110,701/118,595)로 학습 분포(라벨 보유 전체 기준 85.2%)와 다릅니다. 게다가 lot 누수를 제거한 뒤에도 Lot-Val 0.9417 → Official Test 0.7125로 격차가 큽니다. 이는 (a) prior 차이 (b) 공식 Test가 다른 시기·다른 제품 구성일 가능성 (c) `none` 다수 클래스의 손실 지배를 함께 의심하게 합니다.
+   공식 Test는 `none`이 93.3%(110,701/118,595)로 학습 분포(라벨 보유 전체 기준 85.2%)와 다릅니다. 게다가 lot 누수를 제거한 뒤에도 Lot-Val 0.9417 → Official Test 0.7125로 격차가 큽니다. 이는 (a) prior 차이 (b) 공식 Test가 다른 시기, 다른 제품 구성일 가능성 (c) `none` 다수 클래스의 손실 지배를 함께 의심하게 합니다.
    → *개선*: 클래스 prior 보정 후 재평가, `none` 제외 Macro-F1 병기, lot 단위 재구성 검증, 혼동행렬 비용 분석.
 
 6. **LLM 계층 평가가 아직 정성 3건.**
